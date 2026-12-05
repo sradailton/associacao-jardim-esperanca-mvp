@@ -1,0 +1,1 @@
+adicionar seções: "Como executar", "Capturas de tela", "Tecnologias"
