@@ -13,3 +13,4 @@ class _Entrega {
   late DateTime dataEntrega;
   String observacao = '';
 }
+//classe Entrega com referência ao Morador//
