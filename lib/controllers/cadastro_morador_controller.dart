@@ -1,4 +1,4 @@
-import 'package:realm/realm.dart';
+import 'package:realm/realm.dart' hide Uuid;
 import 'package:uuid/uuid.dart';
 
 import '../database/realm_config.dart';
@@ -79,4 +79,5 @@ class CadastroMoradorController {
     if (telefone.trim().isEmpty) throw ArgumentError('Informe o telefone.');
     if (endereco.trim().isEmpty) throw ArgumentError('Informe o endereço.');
   }
+}
 }
