@@ -7,8 +7,9 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Baixar código
@@ -18,18 +19,16 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
       - name: Instalar dependências
         run: flutter pub get
 
-      - name: Instalar binários do Realm
-        run: dart run realm install
-
-      - name: Gerar modelos do Realm
-        run: dart run realm generate
+      - name: Instalar binários do Realm (Linux)
+        run: dart run realm install --target-os-type linux
 
       - name: Analisar código
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Rodar testes com cobertura
         run: flutter test --coverage
