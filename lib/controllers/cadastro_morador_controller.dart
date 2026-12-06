@@ -80,4 +80,3 @@ class CadastroMoradorController {
     if (endereco.trim().isEmpty) throw ArgumentError('Informe o endereço.');
   }
 }
-}
