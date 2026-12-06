@@ -1,4 +1,4 @@
-import 'package:realm/realm.dart';
+import 'package:realm/realm.dart' hide Uuid;
 import 'package:uuid/uuid.dart';
 
 import '../database/realm_config.dart';
@@ -32,9 +32,9 @@ class RegistroEntregaController {
       const Uuid().v4(),
       moradorId,
       descricao.trim(),
-      quantidade,
       dataEntrega,
-      observacao.trim(),
+      quantidade: quantidade,
+      observacao: observacao.trim(),
     );
     _realm.write(() => _realm.add(entrega));
     return entrega;
